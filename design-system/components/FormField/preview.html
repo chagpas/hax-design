@@ -1,0 +1,21 @@
+<!-- @dsCard group="Formularze" height=330 width=1100 -->
+<!doctype html>
+<html lang="pl">
+<head><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><meta charset="utf-8"><title>FormField</title>
+<style>body{padding:var(--space-6);background:var(--background)} .row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3,12px)} .stack{display:flex;flex-direction:column;gap:var(--space-4)} .cap{font-size:12px;color:var(--muted-foreground);margin-bottom:6px}</style>
+</head>
+<body>
+<div class="stack">
+<div class="cap">W pasku wyszukiwarki (linie włosowe, 88px)</div>
+<div class="hx-search" style="border-color:var(--border)"><div class="hx-search__fields" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+<div class="hx-search__cell"><label class="pole-formularza"><svg class="hx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg><span class="pole-formularza__main"><span class="etykieta-pola">Skąd</span><input type="text" value="WAW"></span></label></div>
+<div class="hx-search__cell"><label class="pole-formularza"><svg class="hx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg><span class="pole-formularza__main"><span class="etykieta-pola">Dokąd</span><input type="text" placeholder="Gdziekolwiek"></span></label></div>
+<div class="hx-search__cell"><div class="pole-formularza pole-formularza--bez-linii"><svg class="hx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.54 15H17a2 2 0 0 0-2 2v4.54"></path><path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17"></path><path d="M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05"></path><circle cx="12" cy="12" r="10"></circle></svg><div class="pole-formularza__main"><label class="etykieta-pola" for="s9">Kierunek</label><select id="s9"><option>Wszystkie kierunki</option><option>Grecja</option><option>Turcja</option></select></div></div></div>
+<div class="hx-search__cell"><button type="button" class="pole-formularza"><span class="pole-formularza__main"><span class="etykieta-pola">Goście</span><span class="pole-formularza__value">2 dorosłych, 1 pokój</span></span><svg class="hx-i hx-i--lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></button></div>
+</div></div>
+<div class="cap">Osobno (pola-osobno, 56px) i pole e-mail</div>
+<div class="row pola-osobno"><div style="width:260px"><label class="pole-formularza"><svg class="hx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg><span class="pole-formularza__main"><span class="etykieta-pola">Dokąd</span><input type="text" placeholder="Miasto lub hotel"></span></label></div><div style="width:260px"><input class="hx-input" type="email" placeholder="Twój e-mail"></div></div>
+</div>
+
+</body>
+</html>

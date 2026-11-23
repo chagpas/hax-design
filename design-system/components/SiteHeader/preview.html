@@ -1,0 +1,27 @@
+<!-- @dsCard group="Układ" height=120 width=1380 -->
+<!doctype html>
+<html lang="pl">
+<head><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><meta charset="utf-8"><title>SiteHeader</title>
+<style>body{padding:var(--space-6);background:var(--background)} .row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3,12px)} .stack{display:flex;flex-direction:column;gap:var(--space-4)} .cap{font-size:12px;color:var(--muted-foreground);margin-bottom:6px}body{padding:0}</style>
+</head>
+<body>
+<header class="hx-header">
+  <div class="plotno hx-header__bar">
+    <div class="hx-header__left">
+      <a class="hx-logo" href="#" aria-label="HaxTravel, strona główna">Ha<b>x</b>Travel</a>
+      <nav class="hx-nav" aria-label="Główna"><a href="#">Loty</a><a href="#">Wczasy</a><a href="#">Hotele</a><a href="#">Dodatki</a><a href="#">Alerty</a></nav>
+    </div>
+    <div class="hx-header__right">
+      <button type="button" class="hx-hbtn hx-hbtn--search hx-only-md"><svg class="hx-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><span>Szukaj kierunku, lotu, hotelu</span><span class="hx-kbd" aria-hidden="true">⌘K</span></button>
+      <button type="button" class="hx-hbtn hx-only-sm"><svg class="hx-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>PLN</button>
+      <a href="#" class="hx-hbtn hx-hbtn--trip hx-only-md"><svg class="hx-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="3"></circle><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"></path><circle cx="18" cy="5" r="3"></circle></svg>Twój wyjazd,<span>za 49 dni</span></a>
+      <button type="button" class="hx-hbtn hx-only-sm" aria-label="Język interfejsu: PL">PL</button>
+      <a href="#" class="hx-hbtn hx-hbtn--sq" aria-label="Powiadomienia, masz nowe"><svg class="hx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg><span class="hx-hbtn__dot" aria-hidden="true"></span></a>
+      <a href="#" class="hx-avatar" aria-label="Twoje konto">M</a>
+    </div>
+  </div>
+  <div class="plotno hx-header__mobile"><nav class="hx-nav hx-nav--mobile no-scrollbar" aria-label="Główna"><a href="#">Loty</a><a href="#">Wczasy</a><a href="#">Hotele</a><a href="#">Dodatki</a><a href="#">Alerty</a></nav></div>
+</header>
+
+</body>
+</html>

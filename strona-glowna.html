@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HaxTravel - polski klub okazji podróżniczych</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== tokens.css (HaxTravel Design System) ===== */
+:root, [data-theme="light"] {
+  --background: hsl(60 12% 94%);
+  --foreground: hsl(225 13% 6%);
+  --card: hsl(0 0% 100%);
+  --card-foreground: var(--foreground);
+  --primary: hsl(233 79% 53%);
+  --primary-foreground: hsl(0 0% 100%);
+  --primary-strong: hsl(233 79% 50%);
+  --secondary: hsl(220 20% 96%);
+  --secondary-foreground: hsl(222 30% 14%);
+  --muted: hsl(60 8% 89%);
+  --muted-foreground: hsl(224 6% 38%);
+  --border: hsl(60 6% 83%);
+  --border-control: hsl(60 6% 48%);
+  --ring: var(--primary);
+  --surface: var(--background);
+  --surface-elev: hsl(0 0% 100%);
+  --surface-sunken: hsl(60 8% 89%);
+  --surface-inverse: hsl(225 13% 6%);
+  --surface-inverse-foreground: hsl(60 12% 94%);
+  --photo-foreground: hsl(0 0% 100%);
+  --success: hsl(152 60% 36%);
+  --success-strong: hsl(152 65% 25%);
+  --warning: hsl(32 95% 55%);
+  --warning-strong: hsl(28 90% 30%);
+  --urgent: hsl(348 85% 49%);
+  --urgent-strong: hsl(348 80% 42%);
+  --destructive: hsl(0 84% 43%);
+  --accent-strong: hsl(250 90% 54%);
+}
+[data-theme="dark"] {
+  --background: hsl(225 13% 6%);
+  --foreground: hsl(60 12% 94%);
+  --card: hsl(225 13% 12%);
+  --card-foreground: var(--foreground);
+  --primary: hsl(233 79% 65%);
+  --primary-foreground: hsl(225 13% 6%);
+  --primary-strong: hsl(233 79% 70%);
+  --secondary: hsl(225 13% 11%);
+  --secondary-foreground: hsl(60 12% 94%);
+  --muted: hsl(225 13% 11%);
+  --muted-foreground: hsl(224 6% 54%);
+  --border: hsl(60 6% 17%);
+  --border-control: hsl(60 6% 39%);
+  --ring: var(--primary);
+  --surface: var(--background);
+  --surface-elev: hsl(222 35% 9%);
+  --surface-sunken: hsl(225 13% 11%);
+  --surface-inverse: hsl(225 13% 16%);
+  --surface-inverse-foreground: hsl(60 12% 94%);
+  --photo-foreground: hsl(0 0% 100%);
+  --success: hsl(152 60% 36%);
+  --success-strong: hsl(152 65% 36%);
+  --warning: hsl(28 90% 40%);
+  --warning-strong: hsl(28 90% 43%);
+  --urgent: hsl(348 85% 44%);
+  --urgent-strong: hsl(348 80% 60%);
+  --destructive: hsl(0 84% 61%);
+  --accent-strong: hsl(250 95% 77%);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --background: hsl(225 13% 6%);
+  --foreground: hsl(60 12% 94%);
+  --card: hsl(225 13% 12%);
+  --card-foreground: var(--foreground);
+  --primary: hsl(233 79% 65%);
+  --primary-foreground: hsl(225 13% 6%);
+  --primary-strong: hsl(233 79% 70%);
+  --secondary: hsl(225 13% 11%);
+  --secondary-foreground: hsl(60 12% 94%);
+  --muted: hsl(225 13% 11%);
+  --muted-foreground: hsl(224 6% 54%);
+  --border: hsl(60 6% 17%);
+  --border-control: hsl(60 6% 39%);
+  --ring: var(--primary);
+  --surface: var(--background);
+  --surface-elev: hsl(222 35% 9%);
+  --surface-sunken: hsl(225 13% 11%);
+  --surface-inverse: hsl(225 13% 16%);
+  --surface-inverse-foreground: hsl(60 12% 94%);
+  --photo-foreground: hsl(0 0% 100%);
+  --success: hsl(152 60% 36%);
+  --success-strong: hsl(152 65% 36%);
+  --warning: hsl(28 90% 40%);
+  --warning-strong: hsl(28 90% 43%);
+  --urgent: hsl(348 85% 44%);
+  --urgent-strong: hsl(348 80% 60%);
+  --destructive: hsl(0 84% 61%);
+  --accent-strong: hsl(250 95% 77%);
+} }
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --radius-none: 0px;
+  --radius-full: 9999px;
+  --container-max: 1360px;
+  --header-height: 72px;
+  --control-sm: 44px;
+  --control-md: 48px;
+  --control-lg: 56px;
+  --search-row: 88px;
+  --font-sans: "IBM Plex Sans", "IBM Plex Sans Variable", system-ui, sans-serif;
+  --font-display: "Inter Tight", "Inter Tight Variable", system-ui, sans-serif;
+}
+
+/* ===== components/bundle.css ===== */
+
+/* HaxTravel — arkusz komponentów. Kolory, odstępy i fonty wyłącznie z tokens.css (var(--…)). */
+
+/* ---------- Podstawa ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  font-feature-settings: "cv11", "ss01", "ss03";
+  -webkit-font-smoothing: antialiased;
+  text-wrap: pretty;
+}
+h1, h2, h3, h4, p { margin: 0; }
+h1, h2, h3, h4, .pismo-naglowek-v2, .pismo-wyroznik-v2, .etykieta-v2, .pismo-podpis-v2 { text-wrap: balance; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+img { display: block; max-width: 100%; }
+.tabular, .tabular-nums { font-variant-numeric: tabular-nums; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+.font-display { font-family: var(--font-display); }
+.font-sans { font-family: var(--font-sans); }
+.text-muted { color: var(--muted-foreground); }
+
+/* Płótno: kontener strony */
+.plotno { width: 100%; max-width: 1360px; margin: 0 auto; padding: 0 var(--space-6); }
+
+/* Ikony (Lucide, obrys 1.75) */
+.hx-i { width: 16px; height: 16px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Skala pisma (nazwy z kodu źródłowego) ---------- */
+.etykieta-v2       { font-size: 13px; line-height: 18px; font-weight: 500; letter-spacing: 0; }
+.pismo-podpis-v2   { font-size: 12px; line-height: 16px; letter-spacing: 0; }
+.pismo-drobny-v2   { font-size: 13px; line-height: 1.5; letter-spacing: 0; }
+.pismo-tresc-v2    { font-size: 15px; line-height: 1.625; letter-spacing: 0; }
+.pismo-wyroznik-v2 { font-size: 17px; line-height: 1.375; letter-spacing: 0; }
+.pismo-naglowek-v2 { font-size: 22px; line-height: 1.25; letter-spacing: -.02em; }
+.pismo-rozdzial-v2 { font-size: 28px; line-height: 1.15; letter-spacing: -.03em; }
+.h2-rozdzial { font-family: var(--font-display); font-weight: 600; font-size: 26px; line-height: 1.1; letter-spacing: -.03em; }
+@media (min-width: 1024px) { .h2-rozdzial { font-size: 34px; } }
+.etykieta-pola { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--muted-foreground); }
+
+.hx-hero-title {
+  font-family: var(--font-display); font-weight: 500; letter-spacing: -.045em; line-height: .98;
+  font-size: 32px; text-wrap: balance;
+}
+@media (min-width: 640px)  { .hx-hero-title { font-size: 54px; } }
+@media (min-width: 1024px) { .hx-hero-title { font-size: clamp(64px, 7.2vw, 112px); } }
+.hx-lead { max-width: 560px; font-size: 16px; line-height: 1.625; color: var(--muted-foreground); }
+@media (min-width: 640px) { .hx-lead { font-size: 18px; } }
+
+/* Minimalne wysokości kontrolek */
+.kontrolka-44-v2 { min-height: 44px; }
+.kontrolka-48-v2 { min-height: 48px; }
+.kontrolka-56-v2 { min-height: 56px; }
+
+/* ---------- Logo (znak słowny) ---------- */
+.hx-logo { font-family: var(--font-display); font-weight: 600; letter-spacing: -.03em; font-size: 22px; line-height: 1.25; white-space: nowrap; color: var(--foreground); }
+.hx-logo b { font-weight: inherit; color: var(--primary); }
+
+/* ---------- Przycisk ---------- */
+.hx-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: 48px; padding: 0 var(--space-5);
+  border: 1px solid transparent; border-radius: var(--radius-none);
+  font-size: 15px; line-height: 1.625; font-weight: 500; white-space: nowrap; cursor: pointer;
+  transition: color .15s, background-color .15s, border-color .15s, opacity .15s, scale .15s;
+}
+.hx-btn:active { scale: .98; }
+.hx-btn:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.hx-btn--primary { background: var(--primary); color: var(--primary-foreground); }
+.hx-btn--primary:hover { opacity: .9; }
+.hx-btn--primary:disabled { background: var(--muted); color: var(--muted-foreground); opacity: 1; cursor: not-allowed; }
+.hx-btn--outline { border-color: var(--foreground); background: transparent; color: var(--foreground); }
+.hx-btn--outline:hover { background: var(--foreground); color: var(--background); }
+.hx-btn--secondary { background: var(--secondary); color: var(--secondary-foreground); font-weight: 600; }
+.hx-btn--secondary:hover { background: color-mix(in srgb, var(--secondary) 80%, transparent); }
+.hx-btn--lg { min-height: 56px; font-family: var(--font-display); font-size: 17px; line-height: 1.375; }
+.hx-btn--icon { width: 44px; min-height: 44px; height: 44px; padding: 0; border-color: var(--border); color: var(--foreground); }
+.hx-btn--icon:hover { background: var(--foreground); color: var(--background); }
+.hx-btn--search { width: 100%; height: 64px; padding: 0 28px; font-family: var(--font-display); font-size: 18px; font-weight: 500; letter-spacing: -.01em; margin-bottom: -1px; }
+@media (min-width: 640px) { .hx-btn--search { height: 88px; } }
+.hx-link { font-size: 13px; line-height: 1.5; font-weight: 600; color: var(--primary-strong); display: inline-flex; align-items: center; min-height: 44px; }
+.hx-link:hover { text-decoration: underline; }
+
+/* ---------- Chip (filtr) ---------- */
+.chip {
+  display: inline-flex; flex-shrink: 0; align-items: center; gap: 6px;
+  min-height: 44px; padding: 0 14px; border: 1px solid; white-space: nowrap;
+  font-size: 13px; line-height: 1.5; font-weight: 500; cursor: pointer;
+  transition: color .15s, background-color .15s, border-color .15s;
+}
+.chip-duzy { min-height: 48px; padding: 0 var(--space-5); gap: var(--space-2); }
+.chip-maly { min-height: 32px; gap: 4px; padding: 0 12px; line-height: 18px; }
+.chip-wybrany { border-color: var(--foreground); background: var(--foreground); color: var(--background); }
+.chip-wolny { border-color: var(--border-control); background: var(--card); color: var(--foreground); }
+.chip-wolny:hover { border-color: color-mix(in srgb, var(--foreground) 40%, transparent); }
+.chip:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.hx-filtry { display: flex; align-items: center; gap: var(--space-2); overflow-x: auto; padding: var(--space-2) 0; }
+.hx-filtry__label { width: 56px; margin-right: var(--space-2); flex-shrink: 0; color: var(--muted-foreground); }
+.hx-filtry__label--ikona { width: auto; display: inline-flex; align-items: center; gap: 6px; padding-right: 12px; border-right: 1px solid var(--border); font-size: 12px; font-weight: 400; }
+.krawedz-przewijania { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent 100%); mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent 100%); }
+@media (min-width: 1024px) { .krawedz-przewijania { -webkit-mask-image: none; mask-image: none; } }
+
+/* ---------- Etykieta (tag) ---------- */
+.hx-tag { display: inline-flex; flex-shrink: 0; align-items: center; white-space: nowrap; border: 1px solid var(--border); padding: 2px var(--space-2); font-size: 12px; line-height: 16px; font-weight: 500; color: var(--foreground); }
+.hx-tag--solid { border-color: var(--foreground); background: var(--foreground); color: var(--background); }
+.hx-tag--outline { border-color: var(--foreground); }
+
+/* ---------- Ocena okazji ---------- */
+.hx-score { display: inline-flex; align-items: baseline; gap: 4px; flex-shrink: 0; white-space: nowrap; font-variant-numeric: tabular-nums; border: 1px solid currentColor; padding: 2px var(--space-2); font-size: 13px; line-height: 18px; font-weight: 500; }
+.hx-score small { font-size: 12px; line-height: 16px; font-weight: 400; }
+
+/* ---------- Przełącznik segmentowy ---------- */
+.hx-seg { display: inline-flex; border: 1px solid var(--foreground); }
+.hx-seg button { height: 48px; padding: 0 var(--space-5); font-family: var(--font-display); font-size: 16px; font-weight: 500; letter-spacing: -.01em; transition: background-color .15s, color .15s; }
+.hx-seg button + button { border-left: 1px solid var(--foreground); }
+.hx-seg button:hover { background: var(--muted); }
+.hx-seg button[aria-pressed="true"] { background: var(--foreground); color: var(--background); }
+
+/* ---------- Wskaźnik na żywo ---------- */
+.hx-live { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; line-height: 1.5; font-weight: 500; font-variant-numeric: tabular-nums; }
+.hx-live__dot { width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--success); box-shadow: 0 0 0 4px color-mix(in srgb, var(--success) 15%, transparent); animation: pulse-dot 1.6s ease-in-out infinite; }
+@keyframes pulse-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .5; transform: scale(1.4); } }
+
+/* ---------- Kafle cen (statystyki) ---------- */
+.hx-stats { display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--foreground); }
+.hx-stats__item { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; column-gap: var(--space-4); padding: 12px 0; border-top: 1px solid var(--border); }
+.hx-stats__item:first-child { border-top: 0; }
+.hx-stats__label { color: var(--muted-foreground); grid-column: 1; }
+.hx-stats__item:hover .hx-stats__label { color: var(--primary-strong); }
+.hx-stats__value { grid-column: 2; grid-row: 1 / span 2; text-align: right; font-family: var(--font-display); font-size: 24px; line-height: 1.25; font-weight: 500; letter-spacing: -.03em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hx-stats__value--text { font-family: var(--font-sans); font-size: 12px; letter-spacing: 0; white-space: normal; max-width: 9rem; line-height: 1.375; }
+.hx-stats__sub { grid-column: 1; display: flex; flex-direction: column; color: var(--muted-foreground); font-size: 13px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.hx-stats__sub span + span { display: none; }
+@media (min-width: 640px) {
+  .hx-stats { grid-template-columns: repeat(3, 1fr); }
+  .hx-stats__item { display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: var(--space-5) var(--space-6); border-top: 0; border-left: 1px solid var(--border); }
+  .hx-stats__item:first-child { border-left: 0; padding-left: 0; }
+  .hx-stats__value { text-align: left; font-size: 32px; }
+  .hx-stats__value--text { font-family: var(--font-sans); font-size: 24px; letter-spacing: 0; line-height: 1.25; max-width: none; padding-top: 4px; }
+  .hx-stats__sub span + span { display: inline; }
+}
+
+/* ---------- Karta okazji ---------- */
+.hx-deal { display: flex; flex-direction: column; height: 100%; background: var(--card); color: var(--card-foreground); transition: transform .3s; }
+.hx-deal:hover { transform: translateY(-4px); }
+.hx-deal:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.hx-deal__media { position: relative; display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 4 / 3; overflow: hidden; padding: var(--space-5); background: var(--surface-sunken); color: var(--photo-foreground); }
+.hx-deal__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale .6s; }
+.hx-deal:hover .hx-deal__media img { scale: 1.04; }
+.hx-deal__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, color-mix(in srgb, var(--surface-inverse) 35%, transparent), color-mix(in srgb, var(--surface-inverse) 15%, transparent), color-mix(in srgb, var(--surface-inverse) 85%, transparent)); }
+.hx-deal__top { position: relative; z-index: 1; display: flex; min-height: 24px; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.hx-deal__city { position: relative; z-index: 1; font-family: var(--font-display); font-size: clamp(26px, 2.6vw, 38px); line-height: 1.02; font-weight: 500; letter-spacing: -.03em; }
+.hx-deal__body { display: flex; flex: 1; flex-direction: column; gap: var(--space-4); padding: var(--space-5); }
+.hx-route { display: inline-flex; align-items: center; gap: var(--space-2); font-family: var(--font-display); font-weight: 600; font-size: 22px; line-height: 1; letter-spacing: -.02em; }
+.hx-route i { display: block; width: 20px; height: 1px; background: var(--foreground); flex-shrink: 0; }
+.hx-deal__names { margin-top: 6px; color: var(--muted-foreground); }
+.hx-deal__tags { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px var(--space-2); }
+.hx-deal__dates { margin-top: var(--space-2); font-weight: 500; }
+.hx-deal__foot { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-2); border-top: 1px solid var(--border); padding-top: var(--space-4); }
+.hx-price { font-family: var(--font-display); font-size: 28px; line-height: 1; font-weight: 500; letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hx-price-was { display: block; margin-bottom: 4px; font-size: 12px; line-height: 16px; color: var(--muted-foreground); }
+.hx-price-was s { text-decoration-thickness: 1px; }
+.hx-price-note { margin-top: 4px; color: var(--muted-foreground); }
+.hx-deals-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--space-4); }
+@media (min-width: 1024px) { .hx-deals-grid { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+
+/* ---------- Wyszukiwarka ---------- */
+.hx-search { border: 1px solid var(--foreground); background: var(--card); }
+.hx-search__tabs { position: relative; display: flex; overflow-x: auto; border-bottom: 1px solid var(--border); }
+.hx-search__tab { height: 44px; padding: 0 var(--space-6); border-right: 1px solid var(--border); font-size: 14px; font-weight: 500; white-space: nowrap; transition: background-color .2s, color .2s; }
+.hx-search__tab:hover { background: var(--muted); }
+.hx-search__tab[aria-selected="true"] { background: var(--foreground); color: var(--background); }
+@media (min-width: 640px) { .hx-search__tab { height: 52px; } }
+.hx-search__opts { display: flex; height: 44px; align-items: center; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--border); padding: 0 var(--space-4); }
+@media (min-width: 640px) { .hx-search__opts { height: 60px; } }
+.hx-search__group { display: inline-flex; flex-shrink: 0; align-items: center; }
+.hx-search__group--end { margin-left: auto; }
+.hx-toggle { display: inline-flex; height: 44px; align-items: center; gap: 6px; padding: 0 14px; font-size: 13px; line-height: 1.5; font-weight: 500; white-space: nowrap; color: var(--muted-foreground); transition: color .15s; }
+.hx-toggle:hover { color: var(--foreground); }
+.hx-toggle[aria-pressed="true"] { font-weight: 600; color: var(--foreground); text-decoration: underline; text-underline-offset: 6px; }
+.hx-search__fields { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+@media (min-width: 640px)  { .hx-search__fields { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+@media (min-width: 1280px) { .hx-search__fields { grid-template-columns: repeat(6, minmax(0,1fr)); } }
+.hx-search__cell { position: relative; min-width: 0; }
+.hx-search__cell--wide { grid-column: span 2; }
+.hx-search__cell--cta, .hx-search__cell--cta2 { grid-column: span 2; }
+@media (min-width: 640px)  { .hx-search__cell--wide { grid-column: span 1; } .hx-search__cell--cta { grid-column: span 2; } }
+@media (min-width: 1280px) { .hx-search__cell--wide { grid-column: span 2; } .hx-search__cell--cta { grid-column: span 1; } }
+
+.pole-formularza {
+  display: flex; width: 100%; height: 64px; align-items: center; gap: 12px; text-align: left;
+  border: 0; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: -1px;
+  background: transparent; padding: 0 var(--space-6); transition: background-color .15s;
+}
+@media (min-width: 640px) { .pole-formularza { height: 88px; } }
+.pole-formularza:hover { background: color-mix(in srgb, var(--muted) 40%, transparent); }
+.pole-formularza:focus-within { outline: 2px solid var(--ring); outline-offset: -2px; background: transparent; }
+.pole-formularza > .hx-i { color: var(--muted-foreground); }
+.pole-formularza__main { min-width: 0; flex: 1; }
+.pole-formularza__main > span { display: block; }
+.pole-formularza input { width: 100%; border: 0; padding: 0; background: transparent; font-size: 14px; font-weight: 500; outline: none; }
+.pole-formularza input::placeholder { color: var(--muted-foreground); font-weight: 400; }
+.pole-formularza__value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 20px; font-weight: 500; }
+.pole-formularza__value--empty { color: var(--muted-foreground); }
+/* Wariant pól osobnych (formularze poza paskiem) */
+.pola-osobno .pole-formularza, .pole-formularza.pola-osobno { height: 56px; border: 1px solid var(--border-control); margin-bottom: 0; padding: 0 var(--space-4); background: var(--card); }
+.pola-osobno .pole-formularza:hover, .pole-formularza.pola-osobno:hover { border-color: var(--foreground); background: var(--card); }
+.hx-swap { position: absolute; right: 0; top: 50%; z-index: 2; display: grid; place-items: center; width: 36px; height: 36px; transform: translate(50%, -50%); border: 1px solid var(--border); background: var(--card); color: var(--muted-foreground); }
+.hx-swap:hover { color: var(--foreground); }
+
+/* ---------- Pole tekstowe ---------- */
+.hx-input { display: flex; width: 100%; height: 44px; border: 1px solid var(--border-control); background: var(--card); padding: var(--space-2) 14px; font-size: 14px; color: var(--foreground); }
+.hx-input::placeholder { color: var(--muted-foreground); }
+.hx-input:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+/* ---------- Nagłówek sekcji ---------- */
+.hx-section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px var(--space-8); margin-bottom: var(--space-5); }
+@media (min-width: 1024px) { .hx-section-head { margin-bottom: var(--space-6); } }
+.hx-section-head__actions { display: flex; align-items: center; gap: 12px; }
+
+/* ---------- Nagłówek strony ---------- */
+.hx-header { position: sticky; top: 0; z-index: 30; border-bottom: 1px solid var(--border); background: var(--background); }
+.hx-header__bar { display: flex; height: 56px; align-items: center; justify-content: space-between; gap: var(--space-6); }
+@media (min-width: 1024px) { .hx-header__bar { height: 72px; } }
+.hx-header__left { display: flex; min-width: 0; align-items: center; gap: var(--space-6); }
+@media (min-width: 1024px) { .hx-header__left { gap: var(--space-12); } }
+.hx-nav { display: none; gap: 28px; font-size: 14px; font-weight: 500; }
+.hx-nav a { display: inline-flex; min-height: 44px; align-items: center; color: var(--muted-foreground); transition: color .15s; white-space: nowrap; }
+.hx-nav a:hover, .hx-nav a[aria-current="page"] { color: var(--foreground); }
+.hx-nav--mobile { display: flex; gap: 20px; overflow-x: auto; }
+@media (min-width: 1024px) { .hx-header__left .hx-nav { display: flex; } .hx-header__mobile { display: none; } }
+.hx-header__right { display: flex; flex: 1; align-items: center; justify-content: flex-end; gap: var(--space-2); }
+.hx-hbtn { display: inline-flex; height: 44px; align-items: center; gap: 6px; border: 1px solid var(--border); padding: 0 14px; font-size: 13px; font-weight: 500; letter-spacing: .04em; white-space: nowrap; transition: background-color .15s, border-color .15s, color .15s; }
+.hx-hbtn:hover { background: var(--muted); }
+.hx-hbtn--search { flex: 1; min-width: 140px; max-width: 360px; gap: 10px; font-size: 14px; letter-spacing: 0; color: var(--muted-foreground); }
+.hx-hbtn--search:hover { background: transparent; border-color: color-mix(in srgb, var(--foreground) 40%, transparent); color: var(--foreground); }
+.hx-kbd { margin-left: auto; border: 1px solid var(--border); padding: 0 6px; font-size: 12px; line-height: 20px; }
+.hx-hbtn--trip { letter-spacing: 0; font-size: 13px; }
+.hx-hbtn--trip span { color: var(--muted-foreground); font-weight: 400; }
+.hx-hbtn--sq { width: 44px; padding: 0; justify-content: center; position: relative; }
+.hx-hbtn__dot { position: absolute; top: 9px; right: 11px; width: 6px; height: 6px; border-radius: var(--radius-full); background: var(--urgent); }
+.hx-avatar { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; background: var(--foreground); color: var(--background); font-family: var(--font-display); font-size: 15px; font-weight: 600; }
+.hx-only-md, .hx-only-sm { display: none; }
+@media (min-width: 640px) { .hx-only-sm { display: inline-flex; } }
+@media (min-width: 768px) { .hx-only-md { display: inline-flex; } }
+
+/* ---------- Formularz powiadomienia ---------- */
+.hx-notify { background: color-mix(in srgb, var(--muted) 60%, transparent); padding: var(--space-6); }
+@media (min-width: 768px) { .hx-notify { padding: var(--space-10); } }
+.hx-notify__title { display: flex; align-items: center; gap: var(--space-2); font-weight: 600; }
+.hx-notify__text { margin-top: 6px; font-size: 14px; line-height: 20px; color: var(--muted-foreground); }
+.hx-notify__row { margin-top: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); }
+.hx-notify__row .hx-input { flex: 1; min-width: 0; }
+@media (min-width: 640px) { .hx-notify__row { flex-direction: row; } .hx-notify__row .hx-btn { width: 160px; } }
+
+/* ---------- Blok członkostwa ---------- */
+.hx-promo { position: relative; overflow: hidden; background: var(--foreground); color: var(--background); padding: var(--space-8); }
+@media (min-width: 768px) { .hx-promo { padding: var(--space-16); } }
+.hx-promo__grid { display: grid; gap: var(--space-8); }
+@media (min-width: 768px) { .hx-promo__grid { grid-template-columns: 1fr 1fr; } }
+.hx-promo__label { margin-bottom: var(--space-5); opacity: .7; }
+.hx-promo ul { margin: 0; padding: 0; list-style: none; font-size: 16px; line-height: 26px; }
+.hx-promo li { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; }
+.hx-promo li + li { border-top: 1px solid color-mix(in srgb, var(--background) 15%, transparent); }
+.hx-promo li .hx-i { margin-top: 5px; }
+.hx-promo .hx-btn { margin-top: var(--space-8); }
+
+/* ---------- Stopka ---------- */
+.hx-footer { margin-top: var(--space-24); background: var(--surface-inverse); color: var(--surface-inverse-foreground); }
+@media (min-width: 1024px) { .hx-footer { margin-top: 128px; } }
+.hx-footer__inner { padding-top: var(--space-8); padding-bottom: var(--space-8); }
+@media (min-width: 1024px) { .hx-footer__inner { padding-top: var(--space-10); padding-bottom: var(--space-10); } }
+.hx-footer__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 40px; }
+.hx-footer .hx-logo { font-size: 18px; color: var(--surface-inverse-foreground); }
+.hx-footer nav { display: flex; flex-wrap: wrap; column-gap: var(--space-6); font-size: 14px; }
+.hx-footer nav a { display: inline-flex; min-height: 44px; align-items: center; color: color-mix(in srgb, var(--surface-inverse-foreground) 80%, transparent); }
+.hx-footer nav a:hover { color: var(--surface-inverse-foreground); text-decoration: underline; }
+.hx-footer__fine { margin-top: 12px; color: color-mix(in srgb, var(--surface-inverse-foreground) 60%, transparent); }
+.hx-footer__fine + .hx-footer__fine { margin-top: var(--space-2); }
+.hx-footer__cookies { margin-top: var(--space-2); display: inline-flex; min-height: 44px; align-items: center; text-decoration: underline; text-underline-offset: 4px; color: color-mix(in srgb, var(--surface-inverse-foreground) 80%, transparent); }
+.hx-footer__cookies:hover { color: var(--surface-inverse-foreground); }
+.znak-stopki-ramka { overflow: hidden; }
+.znak-stopki { user-select: none; white-space: nowrap; font-family: var(--font-display); font-size: clamp(64px, 19.5vw, 290px); font-weight: 700; line-height: .78; letter-spacing: -.06em; color: color-mix(in srgb, var(--surface-inverse-foreground) 9%, transparent); translate: 0 14%; }
+
+/* ---------- Ruch ---------- */
+.wjazd { animation: wjazd .72s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--o, 0) * 90ms); }
+@keyframes wjazd { 0% { opacity: 0; translate: 0 22px; } to { opacity: 1; translate: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .wjazd, .hx-live__dot { animation: none; }
+  .hx-deal, .hx-deal__media img { transition: none; }
+  .hx-deal:hover { transform: none; }
+}
+
+/* ---------- Pola: select, duże wpisywanie, podpowiedź ---------- */
+.pole-formularza select { width: 100%; appearance: none; -webkit-appearance: none; border: 0; padding: 0; background: transparent; font-size: 14px; font-weight: 500; color: var(--foreground); outline: none; text-overflow: ellipsis; cursor: pointer; }
+.pole-formularza select option { color: var(--foreground); background: var(--card); }
+.pole-formularza .etykieta-pola { display: block; cursor: pointer; }
+.pole-formularza input.pole-formularza__duze { font-family: var(--font-display); font-size: 22px; line-height: 1.25; font-weight: 500; letter-spacing: -.02em; }
+.pole-formularza--bez-linii { border-color: transparent; }
+.pole-formularza > .hx-i--lg { width: 20px; height: 20px; }
+button.pole-formularza:hover > .hx-i { color: var(--foreground); }
+.hx-search__note { font-size: 12px; line-height: 1.25; color: var(--muted-foreground); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.hx-search__panel[hidden] { display: none; }
+.hx-search__cta { position: relative; display: flex; flex-direction: column; }
+.hx-search__hint { display: flex; gap: 6px; padding: var(--space-2) var(--space-4) 0; font-size: 12px; line-height: 16px; color: var(--muted-foreground); }
+@media (min-width: 640px) { .hx-search__hint { position: absolute; left: 0; top: 100%; padding: var(--space-2) 0 0; white-space: nowrap; } }
+
+/* ---------- Ocena: warianty tła ---------- */
+.hx-score--na-jasnym { color: var(--foreground); }
+
+/* ---------- Szkielet ładowania (polysk-szkieletu) ---------- */
+.hx-skeleton { display: block; background: linear-gradient(100deg, var(--border) 38%, var(--card), var(--border) 62%) 0 0 / 300% 100%; animation: polysk-szkieletu 1.3s linear infinite; }
+@keyframes polysk-szkieletu { 0% { background-position: 100% 0; } to { background-position: 0 0; } }
+.hx-deal--szkielet { pointer-events: none; }
+.hx-deal--szkielet .hx-deal__media { padding: 0; }
+.hx-deal--szkielet .hx-deal__media::after { display: none; }
+.hx-deal--szkielet .hx-skeleton--media { position: absolute; inset: 0; }
+
+/* ---------- Toast (sonner, wariant tost-plaski) ---------- */
+.hx-toast { display: flex; align-items: center; gap: 6px; width: 356px; max-width: 100%; padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-none); background: var(--card); color: var(--foreground); font-size: 13px; line-height: 1.5; box-shadow: 0 4px 12px rgba(0, 0, 0, .1); }
+.hx-toast__body { flex: 1; min-width: 0; }
+.hx-toast__title { font-weight: 500; line-height: 1.5; }
+.hx-toast__desc { color: var(--muted-foreground); }
+.hx-toast > .hx-i { margin: 0 4px 0 -3px; }
+.hx-toast--sukces > .hx-i { color: var(--success-strong); }
+.hx-toast--blad > .hx-i { color: var(--destructive); }
+.hx-toast--ostrzezenie > .hx-i { color: var(--warning-strong); }
+.hx-toast__action { height: 24px; padding: 0 var(--space-2); flex-shrink: 0; background: var(--foreground); color: var(--background); font-size: 12px; font-weight: 500; }
+
+/* ---------- Link „Przejdź do treści” ---------- */
+.hx-skip { position: absolute; left: -9999px; }
+.hx-skip:focus { position: fixed; left: var(--space-4); top: var(--space-4); z-index: 100; background: var(--card); color: var(--foreground); padding: 10px var(--space-4); font-size: 14px; font-weight: 600; outline: 2px solid var(--primary); outline-offset: 2px; }
+
+/* ---------- Logo: warianty ---------- */
+.hx-logo--odwrocone { color: var(--surface-inverse-foreground); }
+.hx-logo--maly { font-size: 18px; }
+
+/* ---------- Ruch przy przewijaniu (gdy przeglądarka wspiera animation-timeline) ---------- */
+@supports (animation-timeline: view()) {
+  .odslon { animation: odslon-widok linear both, odslon-ruch linear both; animation-timeline: view(), view(); animation-range: entry calc(var(--i, 0) * 8%) entry calc(18% + var(--i, 0) * 8%), entry calc(var(--i, 0) * 8%) entry calc(45% + var(--i, 0) * 8%); }
+  .odslon:nth-child(4n+2) { --i: 1; } .odslon:nth-child(4n+3) { --i: 2; } .odslon:nth-child(4n+4) { --i: 3; }
+  .kadr-ruch { view-timeline-name: --kadr; }
+  .kadr-ruch img { animation: kadr-oddal linear both; animation-timeline: --kadr; animation-range: entry 0% cover 45%; }
+  .znak-stopki { animation: znak-wjazd linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+}
+@keyframes odslon-widok { 0% { opacity: 0; } to { opacity: 1; } }
+@keyframes odslon-ruch { 0% { translate: 0 36px; } to { translate: none; } }
+@keyframes kadr-oddal { 0% { scale: 1.16; } to { scale: 1; } }
+@keyframes znak-wjazd { 0% { translate: 0 42%; opacity: .2; } to { translate: 0 14%; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .hx-skeleton { animation: none; background: var(--border); }
+  .odslon, .kadr-ruch img, .znak-stopki { animation: none; }
+}
+
+</style>
+<style>
+.hx-page { display: flex; min-height: 100vh; flex-direction: column; background: var(--background); }
+.hx-main { flex: 1; display: flex; flex-direction: column; gap: var(--space-14); }
+@media (min-width: 1024px) { .hx-main { gap: var(--space-24); } }
+.hx-hero { padding-top: var(--space-4); }
+@media (min-width: 1024px) { .hx-hero { padding-top: var(--space-6); } }
+.hx-hero__row { display: flex; flex-direction: column; gap: var(--space-8); padding-top: 12px; }
+.hx-hero__left { display: flex; flex-direction: column; gap: var(--space-8); }
+.hx-hero__intro { display: flex; flex-direction: column; gap: 12px; }
+.hx-hero__right { display: flex; flex-direction: column; gap: 12px; }
+.hx-hero__dayhead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 12px; }
+.hx-hero__search { margin-top: var(--space-10); }
+@media (min-width: 1024px) {
+  .hx-hero__row { flex-direction: row; flex-wrap: wrap; align-items: stretch; gap: var(--space-16); padding-top: var(--space-8); }
+  .hx-hero__left { flex: 999 1 560px; min-width: 0; justify-content: space-between; }
+  .hx-hero__intro { gap: var(--space-8); }
+  .hx-hero__right { flex: 1 1 320px; min-width: 0; }
+}
+@media (max-width: 1023px) {
+  .hx-hero { display: flex; flex-direction: column; gap: var(--space-4); }
+  .hx-hero__row, .hx-hero__left { display: contents; }
+  .hx-hero__intro { order: 0; padding-top: 12px; }
+  .hx-hero__search { order: 1; margin-top: 0; }
+  .hx-hero__stats { order: 2; }
+  .hx-hero__right { order: 3; margin-top: var(--space-8); }
+}
+@media (min-width: 1280px) { .hx-hero__right { flex: none; width: 400px; } }
+</style>
+</head>
+<body>
+<div class="hx-page">
+<a class="hx-skip" href="#tresc">Przejdź do treści</a>
+<header class="hx-header">
+  <div class="plotno hx-header__bar">
+    <div class="hx-header__left">
+      <a class="hx-logo" href="#" aria-label="HaxTravel, strona główna">Ha<b>x</b>Travel</a>
+      <nav class="hx-nav" aria-label="Główna"><a href="#">Loty</a><a href="#">Wczasy</a><a href="#">Hotele</a><a href="#">Dodatki</a><a href="#">Alerty</a></nav>
+    </div>
+    <div class="hx-header__right">
+      <button type="button" class="hx-hbtn hx-hbtn--search hx-only-md"><svg class="hx-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><span>Szukaj kierunku, lotu, hotelu</span><span class="hx-kbd" aria-hidden="true">⌘K</span></button>
+      <button type="button" class="hx-hbtn hx-only-sm"><svg class="hx-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>PLN</button>
+      <a href="#" class="hx-hbtn hx-hbtn--trip hx-only-md"><svg class="hx-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="3"></circle><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"></path><circle cx="18" cy="5" r="3"></circle></svg>Twój wyjazd,<span>za 49 dni</span></a>
+      <button type="button" class="hx-hbtn hx-only-sm" aria-label="Język interfejsu: PL">PL</button>
+      <a href="#" class="hx-hbtn hx-hbtn--sq" aria-label="Powiadomienia, masz nowe"><svg class="hx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg><span class="hx-hbtn__dot" aria-hidden="true"></span></a>
+      <a href="#" class="hx-avatar" aria-label="Twoje konto">M</a>
+    </div>
+  </div>
+  <div class="plotno hx-header__mobile"><nav class="hx-nav hx-nav--mobile no-scrollbar" aria-label="Główna"><a href="#">Loty</a><a href="#">Wczasy</a><a href="#">Hotele</a><a href="#">Dodatki</a><a href="#">Alerty</a></nav></div>
+</header>
+<main id="tresc" tabindex="-1" class="hx-main" style="outline:none">
+  <section class="plotno hx-hero">
+    <div class="hx-hero__row">
+      <div class="hx-hero__left">
+        <div class="hx-hero__intro">
+          <div class="hx-live wjazd"><span class="hx-live__dot"></span><span>186 143 lotów sprawdzonych dziś</span></div>
+          <h1 class="hx-hero-title wjazd" style="--o:1">Polski klub okazji podróżniczych.</h1>
+          <p class="hx-lead wjazd" style="--o:2">Skanery szukają tanich lotów, a Ty dokładasz hotel, auto i resztę. Przy części zakupów przez nasz link prowizję płaci nam sprzedawca.</p>
+        </div>
+        <div class="hx-hero__stats wjazd" style="--o:3"><div class="hx-stats">
+  <a class="hx-stats__item" href="#"><span class="hx-stats__label etykieta-v2">Loty</span><span class="hx-stats__value">od 49 zł</span><span class="hx-stats__sub"><span>w jedną stronę, za osobę</span><span>58 646 w ofercie</span></span></a>
+  <a class="hx-stats__item" href="#"><span class="hx-stats__label etykieta-v2">Wczasy</span><span class="hx-stats__value">od 479 zł</span><span class="hx-stats__sub"><span>za osobę za pobyt</span><span>426 597 w ofercie</span></span></a>
+  <a class="hx-stats__item" href="#"><span class="hx-stats__label etykieta-v2">Hotele</span><span class="hx-stats__value hx-stats__value--text">dobieramy do terminu</span><span class="hx-stats__sub"></span></a>
+</div></div>
+      </div>
+      <div class="hx-hero__right">
+        <div class="hx-hero__dayhead"><span class="etykieta-v2 text-muted">Okazja dnia</span><span class="pismo-podpis-v2 text-muted">8426 km stąd, 13% taniej niż zwykle na tej trasie</span></div>
+        <a class="hx-deal odslon" href="#" aria-label="Zobacz ofertę: Kraków (KRK) - Vancouver (YVR)">
+  <div class="hx-deal__media kadr-ruch">
+    <img src="https://images.unsplash.com/photo-1730661906876-18bfc6e95f2f?ixid=M3w5NzExODB8MHwxfHNlYXJjaHwxfHxWYW5jb3V2ZXIlMjBDYW5hZGElMjBjaXR5c2NhcGV8ZW58MXwwfHx8MTc5MTI3NjIwM3ww&ixlib=rb-4.1.0&w=1080&q=75&fit=crop&auto=format" alt="Vancouver" loading="lazy" decoding="async">
+    <div class="hx-deal__top etykieta-v2"><span></span></div>
+    <span class="hx-deal__city">Vancouver</span>
+  </div>
+  <div class="hx-deal__body">
+    <div>
+      <span class="hx-route"><span>KRK</span><i aria-hidden="true"></i><span class="sr-only"> - </span><span>YVR</span></span>
+      <p class="hx-deal__names pismo-drobny-v2">Kraków - Vancouver</p>
+      <p class="hx-deal__tags"><span class="hx-tag hx-tag--solid">Tam i z powrotem</span></p>
+      <p class="hx-deal__dates pismo-tresc-v2">10 - 25 lutego, 14 nocy</p>
+    </div>
+    <div class="hx-deal__foot">
+      <div><div class="hx-price">2296 zł</div><div class="hx-price-note pismo-drobny-v2">za osobę</div></div>
+    </div>
+  </div>
+</a>
+      </div>
+    </div>
+    <div class="hx-hero__search"><div class="hx-search">
+  <div class="hx-search__tabs no-scrollbar" role="tablist" aria-label="Rodzaj wyszukiwania" data-group="tab"><button type="button" role="tab" class="hx-search__tab" aria-selected="true" aria-controls="panel-loty" id="zakladka-loty">Loty</button><button type="button" role="tab" class="hx-search__tab" aria-selected="false" aria-controls="panel-wczasy" id="zakladka-wczasy">Wczasy</button><button type="button" role="tab" class="hx-search__tab" aria-selected="false" aria-controls="panel-hotele" id="zakladka-hotele">Hotele</button></div>
+  <div class="hx-search__panel" role="tabpanel" id="panel-loty" aria-labelledby="zakladka-loty">
+  <div class="hx-search__opts no-scrollbar">
+    <div class="hx-search__group" role="group" aria-label="Typ podróży" data-group="press">
+      <button type="button" class="hx-toggle" aria-pressed="false">W jedną stronę</button>
+      <button type="button" class="hx-toggle" aria-pressed="true">Tam i z powrotem</button>
+    </div>
+    <div class="hx-search__group hx-search__group--end" role="group" aria-label="Tryb terminu" data-group="press">
+      <button type="button" class="hx-toggle" aria-pressed="true" aria-label="Dokładne daty"><svg class="hx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path><path d="m9 16 2 2 4-4"></path></svg><span class="hx-only-sm">Dokładne daty</span></button>
+      <button type="button" class="hx-toggle" aria-pressed="false" aria-label="Elastycznie"><svg class="hx-i" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M16 2v4"></path><path d="M3 10h18"></path><path d="M8 2v4"></path><path d="M17 14h-6"></path><path d="M13 18H7"></path><path d="M7 14h.01"></path><path d="M17 18h.01"></path></svg><span class="hx-only-sm">Elastycznie</span></button>
+    </div>
+  </div>
+  <div class="hx-search__fields">
+    <div class="hx-search__cell">
+      <label class="pole-formularza"><svg class="hx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg><span class="pole-formularza__main"><span class="etykieta-pola">Skąd</span><input type="text" value="WAW" placeholder="Miasto lub kod" aria-label="Skąd"></span></label>
+      <button type="button" class="hx-swap" aria-label="Zamień kierunek"><svg class="hx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 4 4-4 4"></path><path d="M20 7H4"></path><path d="m8 21-4-4 4-4"></path><path d="M4 17h16"></path></svg></button>
+    </div>
+    <div class="hx-search__cell">
+      <label class="pole-formularza"><svg class="hx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg><span class="pole-formularza__main"><span class="etykieta-pola">Dokąd</span><input type="text" placeholder="Gdziekolwiek" aria-label="Dokąd"></span></label>
+    </div>
+    <div class="hx-search__cell hx-search__cell--wide">
+      <button type="button" class="pole-formularza" aria-haspopup="dialog"><span class="pole-formularza__main"><span class="etykieta-pola">Wylot</span><span class="pole-formularza__value pole-formularza__value--empty">Kiedykolwiek</span></span><svg class="hx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path></svg></button>
+    </div>
+    <div class="hx-search__cell">
+      <div class="pole-formularza" style="cursor:default"><span class="pole-formularza__main"><span class="etykieta-pola">Powrót</span><span class="pole-formularza__value pole-formularza__value--empty">najpierw wylot</span></span></div>
+    </div>
+    <div class="hx-search__cell hx-search__cell--cta">
+      <button type="button" class="hx-btn hx-btn--primary hx-btn--search">Szukaj</button>
+    </div>
+  </div>
+</div>
+  <div class="hx-search__panel" role="tabpanel" id="panel-wczasy" aria-labelledby="zakladka-wczasy" hidden>
+  <div class="hx-search__opts no-scrollbar"><p class="hx-search__note">Lot, hotel i wyżywienie. Ceny za osobę, rezerwujesz u biura.</p></div>
+  <div class="hx-search__fields">
+    <div class="hx-search__cell"><div class="pole-formularza pole-formularza--bez-linii"><svg class="hx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path></svg><div class="pole-formularza__main"><label class="etykieta-pola" for="s1">Wylot z</label><select id="s1"><option>Dowolne lotnisko</option><option>Warszawa</option><option>Katowice</option><option>Kraków</option><option>Gdańsk</option><option>Wrocław</option><option>Poznań</option></select></div></div></div>
+    <div class="hx-search__cell"><div class="pole-formularza pole-formularza--bez-linii"><svg class="hx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.54 15H17a2 2 0 0 0-2 2v4.54"></path><path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17"></path><path d="M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05"></path><circle cx="12" cy="12" r="10"></circle></svg><div class="pole-formularza__main"><label class="etykieta-pola" for="s2">Kierunek</label><select id="s2"><option>Wszystkie kierunki</option><option>Grecja</option><option>Hiszpania i Kanary</option><option>Turcja</option><option>Egipt</option><option>Włochy</option><option>Cypr</option><option>Portugalia</option><option>Tajlandia</option></select></div></div></div>
+    <div class="hx-search__cell"><div class="pole-formularza pole-formularza--bez-linii"><svg class="hx-i" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M16 2v4"></path><path d="M3 10h18"></path><path d="M8 2v4"></path><path d="M17 14h-6"></path><path d="M13 18H7"></path><path d="M7 14h.01"></path><path d="M17 18h.01"></path></svg><div class="pole-formularza__main"><label class="etykieta-pola" for="s3">Miesiąc wylotu</label><select id="s3"><option>Dowolny miesiąc</option><option>listopad</option><option>grudzień</option><option>styczeń</option><option>luty</option><option>marzec</option><option>kwiecień</option><option>maj</option><option>czerwiec</option><option>lipiec</option><option>sierpień</option><option>wrzesień</option><option>październik</option></select></div></div></div>
+    <div class="hx-search__cell"><div class="pole-formularza pole-formularza--bez-linii"><svg class="hx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><div class="pole-formularza__main"><label class="etykieta-pola" for="s4">Długość pobytu</label><select id="s4"><option>Dowolnie</option><option>2-4 noce</option><option>5-7 nocy</option><option>8-11 nocy</option><option>12-14 nocy</option><option>15+ nocy</option></select></div></div></div>
+    <div class="hx-search__cell hx-search__cell--cta2"><button type="button" class="hx-btn hx-btn--primary hx-btn--search">Szukaj</button></div>
+  </div>
+</div>
+  <div class="hx-search__panel" role="tabpanel" id="panel-hotele" aria-labelledby="zakladka-hotele" hidden>
+  <div class="hx-search__opts no-scrollbar"><p class="hx-search__note">Ceny za noc i za cały pobyt, dla podanej liczby osób.</p></div>
+  <div class="hx-search__fields">
+    <div class="hx-search__cell"><label class="pole-formularza"><svg class="hx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg><span class="pole-formularza__main"><span class="etykieta-pola">Dokąd</span><input class="pole-formularza__duze" type="text" placeholder="Miasto lub hotel" lang="pl-PL"></span></label></div>
+    <div class="hx-search__cell"><button type="button" class="pole-formularza" aria-haspopup="dialog"><span class="pole-formularza__main"><span class="etykieta-pola">Od</span><span class="pole-formularza__value pole-formularza__value--empty">Wybierz</span></span><svg class="hx-i hx-i--lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path></svg></button></div>
+    <div class="hx-search__cell"><button type="button" class="pole-formularza" aria-haspopup="dialog"><span class="pole-formularza__main"><span class="etykieta-pola">Do</span><span class="pole-formularza__value pole-formularza__value--empty">Wybierz</span></span><svg class="hx-i hx-i--lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path></svg></button></div>
+    <div class="hx-search__cell"><button type="button" class="pole-formularza" aria-haspopup="dialog"><span class="pole-formularza__main"><span class="etykieta-pola">Goście</span><span class="pole-formularza__value">2 dorosłych, 1 pokój</span></span><svg class="hx-i hx-i--lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></button></div>
+    <div class="hx-search__cell hx-search__cell--cta2 hx-search__cta"><p class="hx-search__hint" id="hint-hotele">Podaj miasto albo region.</p><button type="button" class="hx-btn hx-btn--primary hx-btn--search" disabled aria-describedby="hint-hotele">Szukaj</button></div>
+  </div>
+</div>
+</div></div>
+  </section>
+
+  <section class="plotno">
+    <header class="hx-section-head">
+      <h2 class="h2-rozdzial">Dzisiejsze okazje</h2>
+      <div class="hx-section-head__actions">
+        <a href="#" class="hx-btn hx-btn--outline hx-only-md"><svg class="hx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>Ustaw alert cenowy</a>
+        <a href="#" class="hx-link hx-only-sm">Cała tablica okazji</a>
+      </div>
+    </header>
+    <div style="margin-bottom:var(--space-5)">
+      <div class="hx-seg" role="group" aria-label="Kierunek lotu" data-group="press">
+        <button type="button" aria-pressed="true">Z Polski</button><button type="button" aria-pressed="false">Do Polski</button>
+      </div>
+    </div>
+    <div class="hx-filtry no-scrollbar" role="group" aria-label="Typ okazji" data-group="chip" style="margin-bottom:var(--space-6)">
+  <span class="hx-filtry__label etykieta-v2">Typ</span><button type="button" class="chip chip-wybrany" aria-pressed="true">Wszystkie</button><button type="button" class="chip chip-wolny" aria-pressed="false"><svg class="hx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22h20"></path><path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"></path></svg>Lot czarterowy</button><button type="button" class="chip chip-wolny" aria-pressed="false"><svg class="hx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path></svg>Wizz AYCF</button><button type="button" class="chip chip-wolny" aria-pressed="false"><svg class="hx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path></svg>Prywatne przeloty</button><button type="button" class="chip chip-wolny" aria-pressed="false"><svg class="hx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22h20"></path><path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"></path></svg>Rejsowe</button><button type="button" class="chip chip-wolny" aria-pressed="false">&lt; 500 zł</button>
+</div>
+<div class="hx-filtry no-scrollbar krawedz-przewijania" role="group" aria-label="Termin wyjazdu" data-group="chip" style="margin-bottom:var(--space-5)">
+  <span class="hx-filtry__label hx-filtry__label--ikona hx-only-md"><svg class="hx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path><path d="M8 14h.01"></path><path d="M12 14h.01"></path><path d="M16 14h.01"></path><path d="M8 18h.01"></path><path d="M12 18h.01"></path><path d="M16 18h.01"></path></svg>Termin</span><button type="button" class="chip chip-duzy chip-wybrany" aria-pressed="true">Najbliższe</button><button type="button" class="chip chip-duzy chip-wolny" aria-pressed="false"><svg class="hx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.8 11.3 2 22l10.7-3.79"></path><path d="M4 3h.01"></path><path d="M22 8h.01"></path><path d="M15 2h.01"></path><path d="M22 20h.01"></path><path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"></path><path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17"></path><path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7"></path><path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"></path></svg>Święta i Sylwester</button><button type="button" class="chip chip-duzy chip-wolny" aria-pressed="false"><svg class="hx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path><path d="M8 14h.01"></path><path d="M12 14h.01"></path><path d="M16 14h.01"></path><path d="M8 18h.01"></path><path d="M12 18h.01"></path><path d="M16 18h.01"></path></svg>Boże Narodzenie - dlugi weekend</button><button type="button" class="chip chip-duzy chip-wolny" aria-pressed="false"><svg class="hx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path><path d="M8 14h.01"></path><path d="M12 14h.01"></path><path d="M16 14h.01"></path><path d="M8 18h.01"></path><path d="M12 18h.01"></path><path d="M16 18h.01"></path></svg>Nowy Rok - dlugi weekend</button><button type="button" class="chip chip-duzy chip-wolny" aria-pressed="false"><svg class="hx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path><path d="M8 14h.01"></path><path d="M12 14h.01"></path><path d="M16 14h.01"></path><path d="M8 18h.01"></path><path d="M12 18h.01"></path><path d="M16 18h.01"></path></svg>Trzech Króli - dlugi weekend</button><button type="button" class="chip chip-duzy chip-wolny" aria-pressed="false"><svg class="hx-i" viewBox="0 0 24 24" aria-hidden="true"><line x1="2" x2="22" y1="12" y2="12"></line><line x1="12" x2="12" y1="2" y2="22"></line><path d="m20 16-4-4 4-4"></path><path d="m4 8 4 4-4 4"></path><path d="m16 4-4 4-4-4"></path><path d="m8 20 4-4 4 4"></path></svg>Ferie zimowe</button><button type="button" class="chip chip-duzy chip-wolny" aria-pressed="false"><svg class="hx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path><path d="M8 14h.01"></path><path d="M12 14h.01"></path><path d="M16 14h.01"></path><path d="M8 18h.01"></path><path d="M12 18h.01"></path><path d="M16 18h.01"></path></svg>Poniedziałek Wielkanocny - dlugi weekend</button>
+</div>
+    <div class="hx-deals-grid">
+<a class="hx-deal odslon" href="#" aria-label="Zobacz ofertę: Kraków (KRK) - Rabat (RBA)">
+  <div class="hx-deal__media kadr-ruch">
+    <img src="https://images.unsplash.com/photo-1763838546041-69f430382d4c?ixid=M3w5NzExODB8MHwxfHNlYXJjaHwxfHxSYWJhdCUyME1vcm9jY28lMjBjaXR5c2NhcGV8ZW58MXwwfHx8MTc5MDAwMjIzNHww&ixlib=rb-4.1.0&w=1080&q=75&fit=crop&auto=format" alt="Rabat" loading="lazy" decoding="async">
+    <div class="hx-deal__top etykieta-v2"><span></span><span class="hx-score etykieta-v2" role="img" aria-label="Ocena 95 na 100">95<small>/100</small></span></div>
+    <span class="hx-deal__city">Rabat</span>
+  </div>
+  <div class="hx-deal__body">
+    <div>
+      <span class="hx-route"><span>KRK</span><i aria-hidden="true"></i><span class="sr-only"> - </span><span>RBA</span></span>
+      <p class="hx-deal__names pismo-drobny-v2">Kraków - Rabat</p>
+      <p class="hx-deal__tags"><span class="hx-tag hx-tag--solid">Tam i z powrotem</span></p>
+      <p class="hx-deal__dates pismo-tresc-v2">15 - 22 grudnia, 7 nocy</p>
+    </div>
+    <div class="hx-deal__foot">
+      <div><div class="hx-price">226 zł</div><div class="hx-price-note pismo-drobny-v2">za osobę</div></div>
+    </div>
+  </div>
+</a>
+<a class="hx-deal odslon" href="#" aria-label="Zobacz ofertę: Wrocław (WRO) - Marrakesz (RAK)">
+  <div class="hx-deal__media kadr-ruch">
+    <img src="https://images.unsplash.com/photo-1712982003954-379bbd56d3a7?ixid=M3w5NzExODB8MHwxfHNlYXJjaHwxfHxNYXJyYWtlc2glMjBNb3JvY2NvJTIwY2l0eXNjYXBlfGVufDF8MHx8fDE3OTExOTY2NDR8MA&ixlib=rb-4.1.0&w=1080&q=75&fit=crop&auto=format" alt="Marrakesz" loading="lazy" decoding="async">
+    <div class="hx-deal__top etykieta-v2"><span></span><span class="hx-score etykieta-v2" role="img" aria-label="Ocena 94 na 100">94<small>/100</small></span></div>
+    <span class="hx-deal__city">Marrakesz</span>
+  </div>
+  <div class="hx-deal__body">
+    <div>
+      <span class="hx-route"><span>WRO</span><i aria-hidden="true"></i><span class="sr-only"> - </span><span>RAK</span></span>
+      <p class="hx-deal__names pismo-drobny-v2">Wrocław - Marrakesz</p>
+      <p class="hx-deal__tags"><span class="hx-tag hx-tag--solid">Tam i z powrotem</span></p>
+      <p class="hx-deal__dates pismo-tresc-v2">29 listopada - 4 grudnia, 5 nocy</p>
+    </div>
+    <div class="hx-deal__foot">
+      <div><div class="hx-price">249 zł</div><div class="hx-price-note pismo-drobny-v2">za osobę</div></div>
+    </div>
+  </div>
+</a>
+<a class="hx-deal odslon" href="#" aria-label="Zobacz ofertę: Warszawa-Modlin (WMI) - Madryt (MAD)">
+  <div class="hx-deal__media kadr-ruch">
+    <img src="https://images.unsplash.com/photo-1570135460231-4407ce9488b5?ixid=M3w5NzExODB8MHwxfHNlYXJjaHwxfHxNYWRyeXQlMjBTcGFpbiUyMGNpdHlzY2FwZXxlbnwxfDB8fHwxNzkwMDAyMjM0fDA&ixlib=rb-4.1.0&w=1080&q=75&fit=crop&auto=format" alt="Madryt" loading="lazy" decoding="async">
+    <div class="hx-deal__top etykieta-v2"><span></span><span class="hx-score etykieta-v2" role="img" aria-label="Ocena 94 na 100">94<small>/100</small></span></div>
+    <span class="hx-deal__city">Madryt</span>
+  </div>
+  <div class="hx-deal__body">
+    <div>
+      <span class="hx-route"><span>WMI</span><i aria-hidden="true"></i><span class="sr-only"> - </span><span>MAD</span></span>
+      <p class="hx-deal__names pismo-drobny-v2">Warszawa-Modlin - Madryt</p>
+      <p class="hx-deal__tags"><span class="hx-tag hx-tag--solid">Tam i z powrotem</span></p>
+      <p class="hx-deal__dates pismo-tresc-v2">6 - 12 grudnia, 7 nocy</p>
+    </div>
+    <div class="hx-deal__foot">
+      <div><div class="hx-price">207 zł</div><div class="hx-price-note pismo-drobny-v2">za osobę</div></div>
+    </div>
+  </div>
+</a>
+<a class="hx-deal odslon" href="#" aria-label="Zobacz ofertę: Gdańsk (GDN) - Pafos (PFO)">
+  <div class="hx-deal__media kadr-ruch">
+    <img src="https://images.unsplash.com/photo-1704898146729-4f996bc4674b?ixid=M3w5NzExODB8MHwxfHNlYXJjaHwxfHxQYWZvcyUyMEN5cHJ1c3xlbnwxfDB8fHwxNzkwMDAyMjM1fDA&ixlib=rb-4.1.0&w=1080&q=75&fit=crop&auto=format" alt="Pafos" loading="lazy" decoding="async">
+    <div class="hx-deal__top etykieta-v2"><span></span><span class="hx-score etykieta-v2" role="img" aria-label="Ocena 94 na 100">94<small>/100</small></span></div>
+    <span class="hx-deal__city">Pafos</span>
+  </div>
+  <div class="hx-deal__body">
+    <div>
+      <span class="hx-route"><span>GDN</span><i aria-hidden="true"></i><span class="sr-only"> - </span><span>PFO</span></span>
+      <p class="hx-deal__names pismo-drobny-v2">Gdańsk - Pafos</p>
+      <p class="hx-deal__tags"><span class="hx-tag hx-tag--solid">Tam i z powrotem</span></p>
+      <p class="hx-deal__dates pismo-tresc-v2">18 - 22 stycznia, 4 noce</p>
+    </div>
+    <div class="hx-deal__foot">
+      <div><div class="hx-price">162 zł</div><div class="hx-price-note pismo-drobny-v2">za osobę</div></div>
+    </div>
+  </div>
+</a>
+<a class="hx-deal odslon" href="#" aria-label="Zobacz ofertę: Poznań (POZ) - Porto (OPO)">
+  <div class="hx-deal__media kadr-ruch">
+    <img src="https://images.unsplash.com/photo-1595704313515-e345a1cbdaa2?ixid=M3w5NzExODB8MHwxfHNlYXJjaHwxfHxQb3J0byUyMFBvcnR1Z2FsJTIwY2l0eXNjYXBlfGVufDF8MHx8fDE3OTA3NzI1MDJ8MA&ixlib=rb-4.1.0&w=1080&q=75&fit=crop&auto=format" alt="Porto" loading="lazy" decoding="async">
+    <div class="hx-deal__top etykieta-v2"><span></span><span class="hx-score etykieta-v2" role="img" aria-label="Ocena 93 na 100">93<small>/100</small></span></div>
+    <span class="hx-deal__city">Porto</span>
+  </div>
+  <div class="hx-deal__body">
+    <div>
+      <span class="hx-route"><span>POZ</span><i aria-hidden="true"></i><span class="sr-only"> - </span><span>OPO</span></span>
+      <p class="hx-deal__names pismo-drobny-v2">Poznań - Porto</p>
+      <p class="hx-deal__tags"><span class="hx-tag hx-tag--solid">Tam i z powrotem</span></p>
+      <p class="hx-deal__dates pismo-tresc-v2">6 - 9 grudnia, 3 noce</p>
+    </div>
+    <div class="hx-deal__foot">
+      <div><span class="hx-price-was">Wcześniej <s>326 zł</s></span><div class="hx-price">244 zł</div><div class="hx-price-note pismo-drobny-v2">za osobę</div></div>
+    </div>
+  </div>
+</a>
+<a class="hx-deal odslon" href="#" aria-label="Zobacz ofertę: Warszawa-Modlin (WMI) - Tirana (TIA)">
+  <div class="hx-deal__media kadr-ruch">
+    <img src="https://images.unsplash.com/photo-1528563066973-f5e4230fc89f?ixid=M3w5NzExODB8MHwxfHNlYXJjaHwxfHxUaXJhbmElMjBBbGJhbmlhJTIwY2l0eXNjYXBlfGVufDF8MHx8fDE3OTAwMDIyMzR8MA&ixlib=rb-4.1.0&w=1080&q=75&fit=crop&auto=format" alt="Tirana" loading="lazy" decoding="async">
+    <div class="hx-deal__top etykieta-v2"><span></span><span class="hx-score etykieta-v2" role="img" aria-label="Ocena 93 na 100">93<small>/100</small></span></div>
+    <span class="hx-deal__city">Tirana</span>
+  </div>
+  <div class="hx-deal__body">
+    <div>
+      <span class="hx-route"><span>WMI</span><i aria-hidden="true"></i><span class="sr-only"> - </span><span>TIA</span></span>
+      <p class="hx-deal__names pismo-drobny-v2">Warszawa-Modlin - Tirana</p>
+      <p class="hx-deal__tags"><span class="hx-tag hx-tag--solid">Tam i z powrotem</span></p>
+      <p class="hx-deal__dates pismo-tresc-v2">7 - 11 grudnia, 4 noce</p>
+    </div>
+    <div class="hx-deal__foot">
+      <div><div class="hx-price">133 zł</div><div class="hx-price-note pismo-drobny-v2">za osobę</div></div>
+    </div>
+  </div>
+</a>
+<a class="hx-deal odslon" href="#" aria-label="Zobacz ofertę: Katowice (KTW) - Gran Canaria (LPA)">
+  <div class="hx-deal__media kadr-ruch">
+    <img src="https://images.unsplash.com/photo-1541751958593-c4e56db41c63?ixid=M3w5NzExODB8MHwxfHNlYXJjaHwxfHxHcmFuJTIwQ2FuYXJpYSUyMFNwYWluJTIwY2l0eXNjYXBlfGVufDF8MHx8fDE3OTAwNTI1MTd8MA&ixlib=rb-4.1.0&w=1080&q=75&fit=crop&auto=format" alt="Gran Canaria" loading="lazy" decoding="async">
+    <div class="hx-deal__top etykieta-v2"><span></span><span class="hx-score etykieta-v2" role="img" aria-label="Ocena 92 na 100">92<small>/100</small></span></div>
+    <span class="hx-deal__city">Gran Canaria</span>
+  </div>
+  <div class="hx-deal__body">
+    <div>
+      <span class="hx-route"><span>KTW</span><i aria-hidden="true"></i><span class="sr-only"> - </span><span>LPA</span></span>
+      <p class="hx-deal__names pismo-drobny-v2">Katowice - Gran Canaria</p>
+      <p class="hx-deal__tags"><span class="hx-tag hx-tag--outline">W jedną stronę</span><span class="hx-tag">Lot czarterowy</span></p>
+      <p class="hx-deal__dates pismo-tresc-v2">24 listopada</p>
+    </div>
+    <div class="hx-deal__foot">
+      <div><div class="hx-price">399 zł</div><div class="hx-price-note pismo-drobny-v2">za osobę</div></div>
+    </div>
+  </div>
+</a>
+<a class="hx-deal odslon" href="#" aria-label="Zobacz ofertę: Warszawa-Modlin (WMI) - Rzym (ROM)">
+  <div class="hx-deal__media kadr-ruch">
+    <img src="https://images.unsplash.com/photo-1621095424109-10bb944d1798?ixid=M3w5NzExODB8MHwxfHNlYXJjaHwxfHxSb21lJTIwY2l0eXNjYXBlfGVufDF8MHx8fDE3OTAwMDIyMzR8MA&ixlib=rb-4.1.0&w=1080&q=75&fit=crop&auto=format" alt="Rzym" loading="lazy" decoding="async">
+    <div class="hx-deal__top etykieta-v2"><span></span><span class="hx-score etykieta-v2" role="img" aria-label="Ocena 92 na 100">92<small>/100</small></span></div>
+    <span class="hx-deal__city">Rzym</span>
+  </div>
+  <div class="hx-deal__body">
+    <div>
+      <span class="hx-route"><span>WMI</span><i aria-hidden="true"></i><span class="sr-only"> - </span><span>ROM</span></span>
+      <p class="hx-deal__names pismo-drobny-v2">Warszawa-Modlin - Rzym</p>
+      <p class="hx-deal__tags"><span class="hx-tag hx-tag--solid">Tam i z powrotem</span></p>
+      <p class="hx-deal__dates pismo-tresc-v2">1 - 10 grudnia, 9 nocy</p>
+    </div>
+    <div class="hx-deal__foot">
+      <div><div class="hx-price">156 zł</div><div class="hx-price-note pismo-drobny-v2">za osobę</div></div>
+    </div>
+  </div>
+</a>
+    </div>
+    <div style="display:flex;justify-content:center;margin-top:var(--space-6)">
+      <a href="#" class="hx-btn hx-btn--outline hx-btn--lg">Zobacz wszystkie okazje</a>
+    </div>
+  </section>
+
+  <section class="plotno"><div class="hx-notify">
+  <form onsubmit="return false">
+    <div class="hx-notify__title"><svg class="hx-i" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>Damy znać, gdy otworzymy zapisy</div>
+    <p class="hx-notify__text">Zostaw adres, a napiszemy, gdy ruszymy. Nie wysyłamy nic poza tym.</p>
+    <div class="hx-notify__row">
+      <input type="email" class="hx-input" placeholder="Twój e-mail" aria-label="Twój e-mail" autocomplete="email" required>
+      <button type="submit" class="hx-btn hx-btn--primary">Powiadom mnie</button>
+    </div>
+  </form>
+</div></section>
+</main>
+<footer class="hx-footer">
+  <div class="plotno hx-footer__inner">
+    <div class="hx-footer__top">
+      <span class="hx-logo" role="img" aria-label="HaxTravel">Ha<b>x</b>Travel</span>
+      <nav aria-label="Stopka"><a href="#">Członkostwo</a><a href="#">Pomoc</a><a href="#">O serwisie</a><a href="#">Regulamin</a><a href="#">Prywatność</a><a href="#">Cookies</a><a href="#">Alerty cenowe</a></nav>
+    </div>
+    <p class="hx-footer__fine pismo-drobny-v2">Pośredniczymy - każdą usługę rezerwujesz u jej dostawcy. Ceny w PLN.</p>
+    <p class="hx-footer__fine pismo-drobny-v2">ROCKET SOLVE sp. z o.o., ul. Krakowskie Przedmieście 67, 00-071 Warszawa, KRS 0001116178 (Sąd Rejonowy dla m.st. Warszawy w Warszawie), NIP 5253010327, REGON 529163830, kapitał zakładowy 5 000 zł</p>
+    <button type="button" class="hx-footer__cookies pismo-drobny-v2">Zmień zgodę na cookies</button>
+  </div>
+  <div class="znak-stopki-ramka" aria-hidden="true"><div class="plotno znak-stopki">HaxTravel</div></div>
+</footer>
+</div>
+<script>
+document.querySelectorAll('[data-group]').forEach(function (g) {
+  var kind = g.getAttribute('data-group');
+  g.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || !g.contains(b)) return;
+    var attr = kind === 'tab' ? 'aria-selected' : 'aria-pressed';
+    g.querySelectorAll('button').forEach(function (x) {
+      var on = x === b; x.setAttribute(attr, on ? 'true' : 'false');
+      var pid = x.getAttribute('aria-controls'); var pn = pid && document.getElementById(pid); if (pn) pn.hidden = !on;
+      if (kind === 'chip') { x.classList.toggle('chip-wybrany', on); x.classList.toggle('chip-wolny', !on); }
+    });
+  });
+});
+document.querySelectorAll('#panel-hotele input').forEach(function (i) {
+  i.addEventListener('input', function () { var b = i.closest('.hx-search__panel').querySelector('.hx-btn--search'); b.disabled = !i.value.trim(); });
+});
+document.querySelectorAll('.hx-swap').forEach(function (s) {
+  s.addEventListener('click', function () {
+    var inputs = s.closest('.hx-search__fields').querySelectorAll('input');
+    var a = inputs[0].value; inputs[0].value = inputs[1].value; inputs[1].value = a;
+  });
+});
+</script>
+</body>
+</html>

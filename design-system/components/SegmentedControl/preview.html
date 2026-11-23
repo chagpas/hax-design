@@ -1,0 +1,33 @@
+<!-- @dsCard group="Filtry" height=100 -->
+<!doctype html>
+<html lang="pl">
+<head><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css"><meta charset="utf-8"><title>SegmentedControl</title>
+<style>body{padding:var(--space-6);background:var(--background)} .row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3,12px)} .stack{display:flex;flex-direction:column;gap:var(--space-4)} .cap{font-size:12px;color:var(--muted-foreground);margin-bottom:6px}</style>
+</head>
+<body>
+<div class="hx-seg" role="group" aria-label="Kierunek lotu" data-group="press"><button type="button" aria-pressed="true">Z Polski</button><button type="button" aria-pressed="false">Do Polski</button></div>
+<script>
+document.querySelectorAll('[data-group]').forEach(function (g) {
+  var kind = g.getAttribute('data-group');
+  g.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || !g.contains(b)) return;
+    var attr = kind === 'tab' ? 'aria-selected' : 'aria-pressed';
+    g.querySelectorAll('button').forEach(function (x) {
+      var on = x === b; x.setAttribute(attr, on ? 'true' : 'false');
+      var pid = x.getAttribute('aria-controls'); var pn = pid && document.getElementById(pid); if (pn) pn.hidden = !on;
+      if (kind === 'chip') { x.classList.toggle('chip-wybrany', on); x.classList.toggle('chip-wolny', !on); }
+    });
+  });
+});
+document.querySelectorAll('#panel-hotele input').forEach(function (i) {
+  i.addEventListener('input', function () { var b = i.closest('.hx-search__panel').querySelector('.hx-btn--search'); b.disabled = !i.value.trim(); });
+});
+document.querySelectorAll('.hx-swap').forEach(function (s) {
+  s.addEventListener('click', function () {
+    var inputs = s.closest('.hx-search__fields').querySelectorAll('input');
+    var a = inputs[0].value; inputs[0].value = inputs[1].value; inputs[1].value = a;
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="pl">
+<head><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css">
+<meta charset="utf-8">
+<title>HaxTravel</title>
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--background); color:var(--foreground); font-family:var(--font-sans); overflow:hidden; }
+  .cover { position:relative; width:960px; height:288px; overflow:hidden; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; }
+  .art svg { display:block; width:480px; height:288px; }
+  .primary { fill:var(--primary); }
+  .ink { fill:var(--foreground); }
+  .card { fill:var(--card); }
+  .sunken { fill:var(--surface-sunken); }
+  .live { fill:var(--success); }
+  .hair { stroke:var(--border); stroke-width:1; fill:none; }
+  .rule { stroke:var(--foreground); stroke-width:1; fill:none; }
+  .words { position:absolute; left:var(--space-6); bottom:var(--space-6); max-width:440px; }
+  .name { margin:0; font-family:var(--font-display); font-size:80px; line-height:.92; font-weight:600; letter-spacing:-.03em; color:var(--foreground); }
+  .name b { font-weight:inherit; color:var(--primary); }
+  .tag { margin:var(--space-3) 0 0 4px; font-size:14px; line-height:20px; color:var(--muted-foreground); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      primary 216×192 (the one action colour, biggest) · foreground 264×120 bled off top and right · card 264×168 (the deal card) · surface-sunken 216×96 strip — the whole right half, flush
+  arrangement flush modular grid with square corners (radius-none), like the 4-up deal grid and stat tiles: no gutters, edges meet
+  pattern     hairlines — "borders, not shadows": a foreground rule over the stat strip (as on .hx-stats), two border dividers in it at 72px, one border rule across the card like .hx-deal__foot; one success disc (radius-full) = the live dot
+  scales      sides in space-6 (24px) multiples; dividers every 72 (3× space-6); disc 8px; corners radius-none, disc radius-full
+-->
+<rect class="primary" x="0" y="0" width="216" height="192"/>
+<rect class="ink" x="216" y="0" width="264" height="120"/>
+<rect class="card" x="216" y="120" width="264" height="168"/>
+<rect class="sunken" x="0" y="192" width="216" height="96"/>
+<line class="rule" x1="0" y1="192.5" x2="216" y2="192.5"/>
+<line class="hair" x1="72.5" y1="193" x2="72.5" y2="288"/>
+<line class="hair" x1="144.5" y1="193" x2="144.5" y2="288"/>
+<line class="hair" x1="240" y1="216.5" x2="456" y2="216.5"/>
+<line class="rule" x1="240" y1="168.5" x2="260" y2="168.5"/>
+<circle class="live" cx="28" cy="220" r="4"/>
+</svg>
+</div>
+<div class="words">
+<p class="name">Ha<b>x</b>Travel</p>
+<p class="tag">Polski klub okazji podróżniczych.</p>
+</div>
+</div>
+</body>
+</html>
